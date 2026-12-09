@@ -1,0 +1,299 @@
+/* Strona teasera. Ścieżki krojów względem site/style.css (tak leży plik po złożeniu).
+   Kolumna tekstu do 760 px, grafiki do 1000 px. Tło Blind Forest, akcent Sneezeweeds.
+   word-spacing 0,1 em jak na kartach — tylko Plus Jakarta Sans. */
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/PlusJakartaSans-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/PlusJakartaSans-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+  --tlo: #223300;
+  --tekst: #F6F4F1;
+  --drugi: #ECE2CE;
+  --wyciszony: #9FA57A;
+  --linia: #4B5D16;
+  --akcent: #F2B635;
+  --kafel: #2A3C06;
+}
+
+html {
+  font-size: 17px;
+  background: var(--tlo);
+}
+@media (min-width: 800px) {
+  html { font-size: 18px; }
+}
+
+body {
+  position: relative;
+  margin: 0;
+  background: var(--tlo);
+  color: var(--drugi);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 400;
+  line-height: 1.55;
+  word-spacing: 0.1em;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Pas krzyżyków od góry. Poza układem: nie rozpycha strony i nie łapie kliknięć.
+   Maska: pełne krycie do 30%, 35% w 65%, zero na dole. */
+.wzor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1300px;
+  background-image: url("assets/wzor-k2.svg");
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0, 0, 0, 0.35) 65%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0, 0, 0, 0.35) 65%, transparent 100%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--akcent);
+  outline-offset: 3px;
+}
+
+.strona {
+  position: relative;
+  z-index: 1;
+  width: min(1000px, 100%);
+  margin-inline: auto;
+  padding: 1.75rem 1rem 3.25rem;
+  box-sizing: border-box;
+}
+
+/* Plakietka P1 nad H1, link na stronę główną. 100 px na wąskim ekranie,
+   120 px od 800 px, 22 px pod spodem. */
+.znak-link {
+  display: inline-block;
+  line-height: 0;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.znak-link:hover .znak {
+  outline: 2px solid var(--akcent);
+  outline-offset: 4px;
+}
+.znak {
+  display: block;
+  width: 100px;
+  height: auto;
+  margin: 0 0 22px;
+}
+@media (min-width: 800px) {
+  .znak { width: 120px; }
+}
+
+.proza {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+h1, h2, .liczba, summary, strong {
+  color: var(--tekst);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 1.9rem;
+  line-height: 1.18;
+  letter-spacing: -0.011em;
+  margin: 0 0 0.85rem;
+  text-wrap: pretty;
+}
+@media (min-width: 800px) {
+  h1 { font-size: 2.3rem; }
+}
+
+h2 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  letter-spacing: -0.011em;
+  margin: 2.4rem 0 0.75rem;
+  text-wrap: pretty;
+}
+
+p { margin: 0 0 0.9rem; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+
+a {
+  color: var(--akcent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  overflow-wrap: anywhere;
+}
+a:visited { color: var(--akcent); }
+a:hover { color: var(--tekst); }
+
+.kafelki {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+@media (min-width: 800px) {
+  .kafelki { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.kafel {
+  margin: 0;
+  background: var(--kafel);
+  border-radius: 8px;
+  border-left: 3px solid var(--akcent);
+}
+
+.liczba {
+  letter-spacing: -0.011em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.kafel p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Wartości kafelka są tylko tutaj: niżej specyficzność przegrywa
+   z .proza ul, .proza li i .kafel p. */
+.proza ul.kafelki {
+  padding-left: 0;
+}
+.proza li.kafel {
+  padding: 1.1rem 1.2rem 1.2rem 1.45rem;
+}
+.kafel .liczba {
+  font-size: 2.3rem;
+  line-height: 1.05;
+  margin: 0 0 0.55rem;
+}
+.kafel p:not(.liczba) {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.blok h2 { margin-top: 2.15rem; }
+.blok:first-of-type h2 { margin-top: 2.4rem; }
+
+figure {
+  margin: 1.1rem 0 0;
+}
+/* Akapit pod grafiką (strefa FIFPRO) nie przylega do ramki karty. */
+figure + .proza {
+  margin-top: 1.15rem;
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--linia);
+  border-radius: 8px;
+  box-sizing: border-box;
+  background: var(--tlo);
+}
+
+/* Pełny plik @2x otwiera się w tej samej karcie. Podpis jest w linku,
+   więc na telefonie trafia się też w samą wskazówkę. */
+figure a.pelna {
+  display: block;
+  text-decoration: none;
+  color: var(--wyciszony);
+  border-radius: 8px;
+}
+figure a.pelna:hover {
+  color: var(--tekst);
+}
+figure a.pelna:hover img {
+  border-color: var(--akcent);
+}
+.powiekszenie {
+  display: block;
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+/* Od 1000 px szerokości okna kolumna strony ma 1000 px z paddingiem.
+   Grafika wychodzi w ten padding, więc bitmapa ma 1000 px, a tekst zostaje w 760. */
+@media (min-width: 1000px) {
+  figure {
+    width: calc(100% + 2rem);
+    margin-inline: -1rem;
+  }
+}
+
+.nota {
+  margin-top: 2.4rem;
+  border-top: 1px solid var(--linia);
+  padding-top: 1rem;
+}
+/* Cel linku „w nocie”: przewinięcie zostawia oddech, a cel wewnątrz details otwiera sekcję. */
+#nota {
+  scroll-margin-top: 1rem;
+}
+
+summary {
+  cursor: pointer;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  letter-spacing: -0.011em;
+}
+summary::marker { color: var(--akcent); }
+
+.nota ul,
+.proza ul {
+  margin: 0.85rem 0 0;
+  padding-left: 1.15rem;
+}
+.nota li,
+.proza li {
+  margin: 0.55rem 0;
+  padding-left: 0.2rem;
+}
+.nota li::marker,
+.proza li::marker { color: var(--wyciszony); }
+
+.literatura { margin-top: 2.4rem; }
+.literatura h2 { margin-top: 0; }
+.literatura ul { margin-top: 0.85rem; }
+
+.stopka {
+  margin-top: 2rem;
+  border-top: 1px solid var(--linia);
+  padding-top: 0.9rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--wyciszony);
+  word-spacing: normal;
+  /* `zero` w tym kroju: przekreślone zero, nie gołe. Jak w stopce kart. */
+  font-feature-settings: "zero" 1;
+}
+.stopka p { margin: 0; }

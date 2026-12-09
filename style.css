@@ -1,0 +1,259 @@
+/* Wizytówka vivabks.pl. Te same tokeny, kroje i wzór co strona analizy.
+   Kolumna tekstu do 760 px. Ścieżki krojów względem site_home/style.css. */
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/PlusJakartaSans-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/PlusJakartaSans-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+}
+/* Dwa podzbiory jednego kroju. latin-ext niesie ę ń ś ź; latin resztę podpisu.
+   Zakresy skopiowane z Google Fonts (arkusz z 2026-12-09). */
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("assets/fonts/BarlowSemiCondensed-ExtraBold-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("assets/fonts/BarlowSemiCondensed-ExtraBold.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: dark;
+  --tlo: #223300;
+  --tekst: #F6F4F1;
+  --drugi: #ECE2CE;
+  --wyciszony: #9FA57A;
+  --linia: #4B5D16;
+  --akcent: #F2B635;
+  --kafel: #2A3C06;
+}
+
+html {
+  font-size: 17px;
+  background: var(--tlo);
+}
+@media (min-width: 800px) {
+  html { font-size: 18px; }
+}
+
+body {
+  position: relative;
+  margin: 0;
+  background: var(--tlo);
+  color: var(--drugi);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 400;
+  line-height: 1.55;
+  word-spacing: 0.1em;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Pas krzyżyków od góry. Ramka ucina go do wysokości treści, żeby krótka
+   wizytówka nie dostawała pustego przewijania do 1300 px.
+   Maska: pełne krycie do 30%, 35% w 65%, zero na dole. */
+.wzor-ramka {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.wzor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1300px;
+  background-image: url("assets/wzor-k2.svg");
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0, 0, 0, 0.35) 65%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0, 0, 0, 0.35) 65%, transparent 100%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--akcent);
+  outline-offset: 3px;
+}
+
+.strona {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 100%);
+  margin-inline: auto;
+  padding: 1.75rem 1rem 3.25rem;
+  box-sizing: border-box;
+}
+
+.proza {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+/* Plakietka obok podpisu. 100 px na wąskim ekranie, 120 px od 800 px.
+   Margines zerowy: odstęp pod spodem jest na .sygnet, nie pod obrazkiem. */
+.znak {
+  display: block;
+  width: 100px;
+  height: auto;
+  margin: 0;
+}
+@media (min-width: 800px) {
+  .znak { width: 120px; }
+}
+
+h1, h2, .tytul {
+  color: var(--tekst);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 1.9rem;
+  line-height: 1.18;
+  letter-spacing: -0.011em;
+  margin: 0 0 0.85rem;
+  text-wrap: pretty;
+}
+@media (min-width: 800px) {
+  h1 { font-size: 2.3rem; }
+}
+
+/* Nagłówek wizytówki: plakietka w H1, podpis z pieśni po prawej.
+   Dwie linie od 340 px, trzy tylko poniżej (łamanie po dwukropku).
+   .sygnet-znak zeruje margines i interlinię odziedziczone z h1; inne nagłówki bez zmian. */
+.sygnet {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 22px;
+}
+.sygnet-znak {
+  margin: 0;
+  line-height: 0;
+}
+.sygnet-podpis {
+  font-family: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+  white-space: nowrap; margin: 0; color: #9FA57A; line-height: 1.35;
+  /* płynnie: na 390 px ok. 12,9 px, na 360 px ok. 11,2 px, od 340 px w dół 10 px */
+  font-size: clamp(10px, calc((100vw - 156px) / 18.2), 13px);
+}
+.okrzyk { color: #F2B635; }
+@media (min-width: 340px) { .lam-waski { display: none; } }
+/* awaryjnie (poniżej 340 px): trzy linie, łamanie po dwukropku */
+@media (max-width: 339px) { .sygnet-podpis { font-size: 10px; line-height: 1.3; } }
+@media (min-width: 800px) { .sygnet-podpis { font-size: 21px; } }
+
+h2 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  letter-spacing: -0.011em;
+  margin: 1.75rem 0 0.85rem;
+  text-wrap: pretty;
+}
+
+p { margin: 0 0 0.9rem; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+
+a {
+  color: var(--akcent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  overflow-wrap: anywhere;
+}
+a:visited { color: var(--akcent); }
+a:hover { color: var(--tekst); }
+
+.projekty {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.projekty li {
+  margin: 0;
+  padding: 0;
+}
+
+/* Karta projektu jest nieprzezroczysta, żeby wzór tła nie wchodził w tekst. */
+a.projekt {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--kafel);
+  border: 1px solid var(--linia);
+  border-radius: 8px;
+  overflow: hidden;
+}
+a.projekt:hover {
+  border-color: var(--akcent);
+}
+a.projekt:hover .tytul {
+  color: var(--akcent);
+}
+a.projekt img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--tlo);
+  border-bottom: 1px solid var(--linia);
+}
+a.projekt .tresc {
+  display: block;
+  padding: 0.95rem 1.05rem 1.1rem;
+}
+a.projekt .tytul {
+  display: block;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  letter-spacing: -0.011em;
+  text-wrap: pretty;
+}
+a.projekt .opis {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--drugi);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.stopka {
+  margin-top: 2.4rem;
+  border-top: 1px solid var(--linia);
+  padding-top: 0.9rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--wyciszony);
+  word-spacing: normal;
+  /* `zero` w tym kroju: przekreślone zero, nie gołe. Jak w stopce strony analizy. */
+  font-feature-settings: "zero" 1;
+}
+.stopka p { margin: 0; }
