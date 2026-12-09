@@ -122,12 +122,35 @@ h1 {
   font-size: 1.9rem;
   line-height: 1.18;
   letter-spacing: -0.011em;
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.55rem;
   text-wrap: pretty;
+}
+.podtytul {
+  color: var(--tekst);
+  font-size: 1.2rem;
+  line-height: 1.35;
+  margin: 0 0 0.4rem;
+}
+.drobna {
+  color: var(--wyciszony);
+  font-size: 0.92rem;
+  line-height: 1.45;
 }
 @media (min-width: 800px) {
   h1 { font-size: 2.3rem; }
+  .podtytul { font-size: 1.35rem; }
 }
+
+/* Ramka „Jak liczę”: dwie miary, zanim czytelnik dojdzie do pierwszej grafiki. */
+.ramka {
+  margin-top: 1.75rem;
+  background: var(--kafel);
+  border: 1px solid var(--linia);
+  border-radius: 8px;
+  padding: 1rem 1.15rem 1.15rem;
+}
+.ramka h2 { margin-top: 0; }
+.ramka p { margin: 0.55rem 0 0; }
 
 h2 {
   font-size: 1.35rem;
@@ -279,8 +302,11 @@ summary::marker { color: var(--akcent); }
 .nota li::marker,
 .proza li::marker { color: var(--wyciszony); }
 
-.literatura { margin-top: 2.4rem; }
-.literatura h2 { margin-top: 0; }
+.literatura {
+  margin-top: 2.4rem;
+  border-top: 1px solid var(--linia);
+  padding-top: 1rem;
+}
 .literatura ul { margin-top: 0.85rem; }
 
 .stopka {
