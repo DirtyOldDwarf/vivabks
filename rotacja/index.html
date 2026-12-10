@@ -31,6 +31,12 @@
   </a>
   <h1>Stabilne lato, zmienna jesień.</h1>
   <p class="podtytul">Jak Jagiellonia zmieniła sposób rotowania składem</p>
+  <figure class="cytat">
+    <blockquote>
+      <p>„Rozłożenie obciążeń, rotacje (…) powodują, że ten moment się rozkłada na większą grupę zawodników. (…) Nie mam poczucia, jak miałem dwa poprzednie sezony, żeby się ta runda już kończyła.”</p>
+    </blockquote>
+    <figcaption>Adrian Siemieniec, konferencja przed meczem z Crystal Palace, 9.12.2026 (<a href="https://www.youtube.com/watch?v=bVO_LPrPdWE">JagaTV</a>)</figcaption>
+  </figure>
   <p class="drobna">Analiza składów ze 133 meczów w sezonach 2024/25–2026/27 (na wykresach porównuję ten sam okres: od startu sezonu do 6 grudnia). Wersja skrócona, grudzień 2026 — pełna po rundzie.</p>
   <p>Latem 2026 Jagiellonia miała najstabilniejszy skład od trzech sezonów: średnio 2,4 wymienionego zawodnika na mecz. Od października trener wymienia średnio 4,2, choć terminarz nie jest gęstszy niż jesienią rok i dwa lata temu, kiedy rotacja rosła najwyżej o 0,6 zawodnika.</p>
 </header>
@@ -157,17 +163,36 @@
   </figure>
 </section>
 
+<section class="blok">
+  <div class="proza">
+    <h2>6. Latem 7 pewniaków, jesienią 3</h2>
+    <p>Pewniak to zawodnik, który zagrał ponad 75% możliwych minut. Latem 2026/27 takich zawodników było 7, a od października już tylko 3: Abramowicz, Conceição i Imaz. Najwięcej minut stracili Montóia (88% → 59%) i Vital (85% → 51%). Szansę dostali Sow, Jóźwiak i Stojinović. Wojtuszek wypadł przez kontuzję, więc jego spadek nie wynika z rotacji. Od października najczęściej grająca jedenastka zebrała 69% minut, a w tym samym okresie poprzednich sezonów 78% i 73%. Wcześniej liczba pewniaków jesienią zmieniała się najwyżej o jednego: w 2024/25 było ich latem 6, a jesienią 7, w 2025/26 latem 6, a jesienią 5.</p>
+  </div>
+  <figure class="waska">
+    <a class="pelna" href="assets/x_pewniacy_lato_jesien@2x.png">
+      <img
+        src="assets/x_pewniacy_lato_jesien.png"
+        srcset="assets/x_pewniacy_lato_jesien.png 1080w, assets/x_pewniacy_lato_jesien@2x.png 2160w"
+        sizes="(min-width: 700px) 580px, calc(100vw - 2rem)"
+        width="1080"
+        height="1350"
+        alt="Porównanie udziału możliwych minut latem i jesienią 2026/27 dla 27 zawodników. Pewniacy lata (7, co najmniej 75%): Abramowicz 100%, Wojtuszek 95%, Szmyt 90%, Montóia 88%, Vital 85%, Romanczuk 80%, Prelec 79%. Pewniacy jesieni (3, co najmniej 75%): Abramowicz 86%, Conceição 78%, Imaz 76%. Wojtuszek z adnotacją o kontuzji.">
+      <span class="powiekszenie">Dotknij, aby powiększyć</span>
+    </a>
+  </figure>
+</section>
+
 <section class="proza">
-  <h2>6. Czego nie wiem</h2>
+  <h2>7. Czego nie wiem</h2>
   <ul>
-    <li>Nie znam kontuzji ani zawieszeń — część rotacji może być wymuszona.</li>
+    <li>Nie znam kontuzji ani zawieszeń poza tymi, o których mówił trener na konferencji 9 grudnia. Część rotacji może być wymuszona.</li>
     <li>Nie uwzględniam jeszcze siły rywali.</li>
     <li>Niewiele meczów do porównania (mała próba): ok. 26 spotkań na sezon do 5 grudnia (przed meczem z Piastem) i tylko 8–10 par meczów granych co 3 dni — przy takiej liczbie pojedyncze mecze mocno wpływają na wynik.</li>
   </ul>
 </section>
 
 <section class="proza">
-  <h2>7. Co dalej</h2>
+  <h2>8. Co dalej</h2>
   <p>Przed meczem z Piastem zapisałem prognozę na cztery ostatnie mecze rundy (6, 10, 13 i 16 grudnia): średnio ok. 2,2 wymienionego zawodnika na mecz, najpewniej między 1,4 a 3,3 — taki przedział powinien trafić w 4 przypadkach na 5. Prognoza bierze średnią z całej rundy (razem ze spokojnym latem) i zakłada, że jak w poprzednich sezonach końcówka będzie spokojniejsza. Gdyby punktem wyjścia była sama jesień, wyszłoby ok. 2,6 (policzone po meczu z Piastem). Z Piastem było 4,6, ale rozliczam średnią z czterech meczów — po 16 grudnia. Jeśli trener naprawdę zmienił styl, obie prognozy chybią. Pełna analiza po rundzie.</p>
 </section>
 
@@ -180,6 +205,9 @@
     <li><strong>Rachunek:</strong> plan czterech pytań zapisałem przed obliczeniami. Porównałem sezon 2026/27 z łączną normą dwóch poprzednich sezonów. Margines błędu liczyłem metodą odporną na zależność kolejnych meczów (EWC), z korektą na sprawdzanie czterech pytań naraz (Holm). Metody sprawdziłem na sztucznie wygenerowanych danych. Kod i obliczenia sprawdzały niezależnie różne modele AI.</li>
     <li><strong>Wynik:</strong> jedno pytanie rozstrzygnięte — jesienny skok (p po korekcie 0,010, czyli ok. 1% szans, że tak duży skok pojawiłby się przypadkiem, gdyby nic się nie zmieniło). Trzy nierozstrzygnięte: średni poziom w całej rundzie (+0,3 zawodnika na mecz), rozłożenie minut na więcej piłkarzy, przerywanie serii startów. Przy tak małych próbach brak rozstrzygnięcia niewiele mówi.</li>
     <li><strong>Daty:</strong> rachunek objął mecze do 5 grudnia — plan zapisałem przed meczem z Piastem, więc ten mecz jest na grafikach, ale nie w rachunku.</li>
+    <li><strong>Pewniak:</strong> zawodnik, który zagrał co najmniej 75% możliwych minut, czyli sumy długości meczów drużyny w danym okresie. Lato: mecze do 30 września, jesień: od 1 października do 6 grudnia.</li>
+    <li><strong>Najczęściej grająca jedenastka:</strong> 11 zawodników z największą liczbą minut w danym okresie; jej udział to ich minuty podzielone przez wszystkie minuty drużyny.</li>
+    <li><strong>Cytat:</strong> konferencja przed meczem Ligi Europy z Crystal Palace, 9 grudnia 2026, <a href="https://www.youtube.com/watch?v=bVO_LPrPdWE">nagranie JagaTV</a></li>
   </ul>
 </details>
 

@@ -141,6 +141,31 @@ h1 {
   .podtytul { font-size: 1.35rem; }
 }
 
+/* Cytat pod podtytułem. Lewa belka w żółci marki (#F2B635), tekst krem.
+   Bez ozdobnego cudzysłowu — znaki „ ” są w treści. */
+figure.cytat {
+  width: auto;
+  margin: 1.15rem 0 1.2rem;
+  padding: 0.05rem 0 0.1rem 0.9rem;
+  border-left: 3px solid var(--akcent);
+}
+figure.cytat blockquote {
+  margin: 0;
+  padding: 0;
+  color: var(--drugi);
+  quotes: none;
+}
+figure.cytat blockquote::before,
+figure.cytat blockquote::after {
+  content: none;
+}
+figure.cytat figcaption {
+  margin-top: 0.55rem;
+  color: var(--wyciszony);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
 /* Ramka „Jak liczę”: dwie miary, zanim czytelnik dojdzie do pierwszej grafiki. */
 .ramka {
   margin-top: 1.75rem;
@@ -262,12 +287,30 @@ figure a.pelna:hover img {
   line-height: 1.4;
 }
 
+/* Karta pewniaków jest pionowa. Na szerokim oknie do 580 px i na środku,
+   na wąskim — na całą kolumnę (max-width nie ściska węższej kolumny). */
+figure.waska {
+  width: 100%;
+  max-width: 580px;
+  margin-inline: auto;
+}
+
 /* Od 1000 px szerokości okna kolumna strony ma 1000 px z paddingiem.
-   Grafika wychodzi w ten padding, więc bitmapa ma 1000 px, a tekst zostaje w 760. */
+   Grafika 16:9 wychodzi w ten padding, więc bitmapa ma 1000 px, a tekst zostaje w 760.
+   Cytat i karta pionowa zostają przy swojej szerokości. */
 @media (min-width: 1000px) {
   figure {
     width: calc(100% + 2rem);
     margin-inline: -1rem;
+  }
+  figure.cytat {
+    width: auto;
+    margin-inline: 0;
+  }
+  figure.waska {
+    width: min(580px, 100%);
+    max-width: 580px;
+    margin-inline: auto;
   }
 }
 
