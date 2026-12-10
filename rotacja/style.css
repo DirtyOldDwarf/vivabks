@@ -188,6 +188,23 @@ h2 {
 p { margin: 0 0 0.9rem; text-wrap: pretty; }
 p:last-child { margin-bottom: 0; }
 
+/* Próbka w sekcji 6 zamiast słowa „ochrą”. Kolor wstawia build_site ze stałej
+   figures_html.KOLOR_POD_PEWNIAKIEM (w szablonie zostaje znacznik).
+   Zaokrąglenie jak próbka legendy na karcie: 0 3px 3px 0, bez obramowania.
+   Dół kwadratu na linii bazowej, jak wielka litera — nie schodzi pod linię.
+   Opakowanie trzyma „karcie [kwadrat])” w jednej linii. */
+.probka-nie-lamie {
+  white-space: nowrap;
+}
+.probka-pod-progiem {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  vertical-align: baseline;
+  border-radius: 0 3px 3px 0;
+  background: #A8841E;
+}
+
 a {
   color: var(--akcent);
   text-decoration-thickness: 1px;
@@ -332,8 +349,10 @@ summary {
 }
 summary::marker { color: var(--akcent); }
 
+/* Lista numerowana w sekcji ograniczeń: ten sam oddech i wyciszony numer co kropki .proza ul. */
 .nota ul,
-.proza ul {
+.proza ul,
+.proza ol {
   margin: 0.85rem 0 0;
   padding-left: 1.15rem;
 }
