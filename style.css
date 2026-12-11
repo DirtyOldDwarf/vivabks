@@ -291,3 +291,6 @@ a.projekt .opis {
 }
 .notka p { margin: 0 0 0.5rem; }
 .notka-podpis { font-style: italic; font-size: 0.85rem; }
+
+/* Notka o liczniku odwiedzin w stopce: drobna i wyciszona. */
+.stopka .licznik { margin-top: 0.4rem; font-size: 0.8em; color: var(--wyciszony); }

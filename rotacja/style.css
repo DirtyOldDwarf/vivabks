@@ -388,3 +388,6 @@ summary::marker { color: var(--akcent); }
   font-feature-settings: "zero" 1;
 }
 .stopka p { margin: 0; }
+
+/* Notka o liczniku odwiedzin w stopce: drobna i wyciszona. */
+.stopka .licznik { margin-top: 0.4rem; font-size: 0.8em; color: var(--wyciszony); }
