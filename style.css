@@ -131,6 +131,11 @@ body {
   max-width: 760px;
   margin-inline: auto;
 }
+.podpis {
+  margin-top: -0.35rem;
+  font-style: italic;
+  color: var(--wyciszony);
+}
 
 /* Plakietka obok podpisu. 100 px na wąskim ekranie, 120 px od 800 px.
    Margines zerowy: odstęp pod spodem jest na .sygnet, nie pod obrazkiem. */
@@ -273,3 +278,16 @@ a.projekt .opis {
   font-feature-settings: "zero" 1;
 }
 .stopka p { margin: 0; }
+
+/* List jako przypis pod kafelką projektów: drobniejszy krój, kolor wyciszony, kreska z lewej jak na marginesie. */
+.notka {
+  margin-top: 2.2rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--wyciszony);
+  border-left: 2px solid var(--linia);
+  padding-left: 0.9rem;
+  box-sizing: border-box;
+}
+.notka p { margin: 0 0 0.5rem; }
+.notka-podpis { font-style: italic; font-size: 0.85rem; }

@@ -136,6 +136,9 @@ h1 {
   font-size: 0.92rem;
   line-height: 1.45;
 }
+.data-okna {
+  margin: -0.15rem 0 0.45rem;
+}
 @media (min-width: 800px) {
   h1 { font-size: 2.3rem; }
   .podtytul { font-size: 1.35rem; }
